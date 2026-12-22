@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<title>Matin clair</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Un rituel du matin guidé et un journal du ressenti. Les données restent sur le téléphone.">
+<!-- Règle de sécurité : la page ne peut charger ni contacter que ses propres fichiers. Aucun site tiers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12323f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Matin clair">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icone-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-scene="grand">
+
+<!-- Le décor : un ciel d'aube qui s'éclaire et un soleil qui monte au fil du rituel. Purement décoratif. -->
+<div id="scene" aria-hidden="true">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+<defs>
+<linearGradient id="g1" x2="0" y2="1"><stop stop-color="#0f2a3a"/><stop offset="1" stop-color="#3a6b7c"/></linearGradient>
+<linearGradient id="g2" x2="0" y2="1"><stop stop-color="#3f7289"/><stop offset="1" stop-color="#f5a78e"/></linearGradient>
+<linearGradient id="g3" x2="0" y2="1"><stop stop-color="#7fc3dc"/><stop offset="1" stop-color="#ffe6b8"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#g1)"/>
+<g fill="#dcebee" class="ciel" id="etoiles"><circle cx="50" cy="60" r="1.6"/><circle cx="120" cy="30" r="1.2"/><circle cx="185" cy="75" r="1.5"/><circle cx="300" cy="45" r="1.8"/><circle cx="355" cy="95" r="1.2"/><circle cx="235" cy="22" r="1.2"/></g>
+<rect width="400" height="300" fill="url(#g2)" class="ciel" id="aube"/>
+<rect width="400" height="300" fill="url(#g3)" class="ciel" id="jour"/>
+<g id="soleil"><circle id="halo" r="58" fill="#fff3cf" opacity=".28"/><circle id="disque" r="34" fill="#fff0c2"/></g>
+<path d="M0 205Q70 165 150 195T300 180T400 200V300H0Z" fill="#6d9aa3"/>
+<path d="M0 235Q90 200 200 226T400 214V300H0Z" fill="#3d6d7a"/>
+<path class="colline" d="M0 262Q110 222 220 252T400 262V300H0Z"/>
+<g id="perso" transform="translate(122 240)" stroke-linecap="round" fill="none">
+<path d="M0-38L-8 0M0-38L8 0" stroke-width="7"/><path d="M0-66V-38" stroke-width="13"/>
+<g class="bras" id="bras-g"><path d="M-4-68V-38" stroke-width="5.5"/></g><g class="bras" id="bras-d"><path d="M4-68V-38" stroke-width="5.5"/></g>
+<circle class="tete" cy="-84" r="8.5" stroke="none"/></g>
+</svg>
+<div id="pas"></div>
+</div>
+
+<button type="button" id="aide"><span>Besoin de soutien</span></button>
+
+<main><div id="vue">
+<h1>Matin clair</h1>
+<p>L'application se prépare…</p>
+<noscript><p>Matin clair a besoin de JavaScript pour fonctionner. Active-le dans les réglages de ton navigateur.</p></noscript>
+</div></main>
+
+<dialog id="soutien" aria-labelledby="soutien-titre"></dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+/* Matin clair — APPARENCE
+   Une identité d'aube : bleu nuit, pêche du soleil levant, crème du petit matin.
+   Deux thèmes (sombre et clair), choisis d'après le téléphone ou dans les réglages. */
+
+:root, :root[data-theme=sombre] {
+  color-scheme: dark;
+  --fond: #12323f; --texte: #f3f7f2; --doux: #b9d0d2; --creux: #1d4554; --trait: #7fa3aa;
+  --accent: #ffb38a; --sur-accent: #12323f; --silhouette: #0c2531;
+  --avant: #a9d6df; --apres: #ffb38a; --alerte: #ffd0b8;
+}
+:root[data-theme=clair] {
+  color-scheme: light;
+  --fond: #f5eee4; --texte: #1c343f; --doux: #48606a; --creux: #eadfce; --trait: #7b7163;
+  --accent: #1d4554; --sur-accent: #fdf8f1; --silhouette: #12323f;
+  --avant: #2c6878; --apres: #a8431c; --alerte: #8a3413;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--fond); color: var(--texte);
+  font: 17px/1.5 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: grid; grid-template-rows: var(--scene, clamp(130px, 30dvh, 260px)) minmax(0, 1fr); overflow: hidden;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+}
+body[data-scene=petit] { --scene: 72px; }
+
+h1, h2 { font-size: 30px; line-height: 1.12; margin: 0 0 10px; font-weight: 700; text-wrap: balance; }
+h1:focus { outline: 0; }
+h2 { font-size: 20px; margin-top: 32px; }
+p { margin: 0 0 14px; max-width: 60ch; }
+.doux { color: var(--doux); }
+.petit { font-size: 15px; }
+[hidden] { display: none !important; }
+
+/* ---------- Boutons : zones tactiles d'au moins 44 px (48 px ici) ---------- */
+button, textarea, input { font: inherit; color: inherit; }
+button, a.appel {
+  min-height: 48px; border-radius: 24px; border: 1.5px solid var(--trait); background: none;
+  padding: 10px 20px; cursor: pointer; touch-action: manipulation;
+}
+button.plein { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
+button.lien { border-color: transparent; padding: 10px 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; color: var(--doux); border-radius: 10px; }
+button.retour { padding-left: 0; margin: -8px 0 4px; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px; }
+
+label, .etiquette { display: block; margin: 0 0 6px; font-weight: 600; }
+.espace, .etiquette { margin-top: 16px; }
+textarea, input:not([type=file]) {
+  width: 100%; background: var(--creux); border: 1.5px solid var(--trait); border-radius: 14px; padding: 12px 14px; font-size: 17px; min-height: 48px;
+}
+textarea { resize: vertical; display: block; }
+input[type=file] { width: 100%; min-height: 44px; }
+
+.rang { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+.rang.liens { gap: 2px 4px; margin-top: 10px; margin-left: -8px; }
+.statut { min-height: 1.5em; margin: 8px 0 0; }
+.erreur, [role=alert] { color: var(--alerte); font-weight: 600; }
+
+/* ---------- Décor ---------- */
+#scene { position: relative; overflow: hidden; }
+#scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ciel { transition: opacity 1.8s; }
+#soleil { transition: transform 1.8s ease-out; }
+#disque, #halo { transform-box: fill-box; transform-origin: center; transition: transform .15s linear; }
+.colline { fill: var(--fond); }
+#perso { stroke: var(--silhouette); }
+#perso .tete { fill: var(--silhouette); }
+.bras { transition: transform 1.4s ease-in-out; }
+#bras-g { transform-origin: -4px -66px; }
+#bras-d { transform-origin: 4px -66px; }
+#pas { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 5px; padding: 0 20px 10px; }
+#pas i { flex: 1; height: 5px; border-radius: 3px; background: #ffffff59; }
+#pas i.ok { background: #ffb38a; }
+body[data-scene=petit] #perso, body[data-scene=petit] #soleil { display: none; }
+
+/* « Besoin de soutien » : toujours au même endroit, discret, sur tous les écrans. */
+#aide {
+  position: fixed; z-index: 2; top: env(safe-area-inset-top); right: max(6px, env(safe-area-inset-right));
+  border: 0; padding: 6px; min-height: 44px; border-radius: 22px; font-size: 14px; color: #f3f7f2;
+}
+#aide span { display: block; padding: 5px 12px; border-radius: 16px; background: #0f2a3acc; border: 1px solid #ffffff66; }
+#aide:focus-visible { outline-color: #fff; outline-offset: -2px; }
+
+/* ---------- Contenu ---------- */
+main {
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 20px max(20px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+#vue { max-width: 560px; margin: auto; }
+
+.gros { display: grid; gap: 12px; margin: 20px 0 14px; }
+.gros button { border-radius: 20px; text-align: left; padding: 14px 20px; min-height: 72px; }
+.gros small { display: block; font-size: 15px; font-weight: 400; }
+
+/* Échelle de 0 à 10 : deux rangées de larges cases, faciles à toucher d'un pouce. */
+.note { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+.note button { padding: 0; height: 52px; min-height: 44px; border-radius: 12px; font-weight: 600; font-size: 19px; }
+.note .sel, .onglets .sel { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); font-weight: 700; }
+.bornes { display: flex; justify-content: space-between; font-size: 15px; color: var(--doux); margin-top: 6px; }
+
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.deux button { border-radius: 18px; min-height: 84px; padding: 10px; }
+.deux small { display: block; color: var(--doux); font-size: 14px; line-height: 1.25; }
+.deux .marque { color: var(--texte); font-weight: 600; margin-top: 4px; }
+.idees { margin-top: 12px; }
+.idee { font-size: 15px; padding: 8px 14px; }
+
+.onglets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; }
+.onglets button { padding: 8px 16px; }
+
+/* Exercices minutés */
+.souffle { font-size: 28px; font-weight: 700; line-height: 1.2; min-height: 1.2em; color: var(--texte); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.souffle:empty { display: none; }
+.consigne { min-height: 2.7em; font-size: 19px; line-height: 1.35; margin-bottom: 8px; }
+.suivi { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 15px; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+progress { display: none; width: 100%; height: 10px; margin-top: 8px; accent-color: var(--accent); }
+.cadre-figure { height: 120px; display: flex; justify-content: center; margin-bottom: 4px; }
+.cadre-figure:empty { display: none; }
+.figure { height: 100%; width: auto; overflow: visible; fill: none; stroke: var(--texte); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.figure .tronc { stroke-width: 8; }
+.figure .tetef { fill: var(--texte); stroke: none; }
+.figure .vide { fill: var(--fond); stroke-width: 2.5; }
+.figure .fin { stroke-width: 3; }
+.figure .siege { stroke: var(--trait); stroke-width: 3; }
+.figure .fleche { stroke: var(--apres); stroke-width: 2.5; }
+.figure .pointe { fill: var(--apres); stroke: none; }
+
+blockquote { margin: 14px 0; font-size: 26px; line-height: 1.25; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
+.avis { background: var(--creux); border-radius: 16px; padding: 14px 16px; margin: 16px 0; }
+.avis > :last-child { margin-bottom: 0; }
+.avis .rang { margin-top: 10px; }
+
+/* Journal */
+#courbe { width: 100%; height: auto; display: block; margin-top: 12px; }
+.grille { stroke: var(--trait); stroke-opacity: .45; }
+.axe { fill: var(--doux); font-size: 13px; }
+.serie { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.serie.avant { stroke: var(--avant); stroke-width: 2; stroke-dasharray: 5 4; }
+.serie.apres { stroke: var(--apres); }
+.point.avant { fill: var(--fond); stroke: var(--avant); stroke-width: 2; }
+.point.apres { fill: var(--apres); }
+.legende { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--doux); margin: 6px 0 0; }
+.legende svg { width: 34px; height: 12px; flex: none; }
+.legende svg + svg, .legende svg:nth-of-type(2) { margin-left: 14px; }
+.observation { margin-bottom: 8px; }
+.jour { border-top: 1px solid color-mix(in srgb, var(--trait) 45%, transparent); padding: 12px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.jour p { margin: 2px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+.reussite { border-top: 1px solid color-mix(in srgb, var(--trait) 45%, transparent); padding: 14px 0 2px; }
+.reussite blockquote { font-size: 21px; margin: 0 0 4px; }
+
+/* Soutien */
+dialog {
+  border: 1.5px solid var(--trait); border-radius: 22px; background: var(--fond); color: var(--texte);
+  padding: 22px 20px; width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto;
+}
+dialog::backdrop { background: #06141bb3; }
+dialog h2 { margin-top: 0; font-size: 24px; }
+dialog h2:focus { outline: 0; }
+.appels { display: grid; gap: 10px; margin: 14px 0; }
+a.appel { display: block; color: var(--texte); text-decoration: none; border-radius: 18px; padding: 12px 18px; }
+a.appel small { display: block; color: var(--doux); font-size: 14px; }
+.appels a.appel:first-child { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
+.appels a.appel:first-child small { color: var(--sur-accent); }
+
+/* Animations réduites : pas de mouvement, une barre de progression simple à la place du soleil qui respire. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  progress { display: block; }
+}
+/* Grand écran : le décor à gauche, le contenu à droite. */
+@media (min-width: 860px) {
+  body, body[data-scene=petit] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+  body[data-scene=petit] #perso, body[data-scene=petit] #soleil { display: inline; }
+  main { display: grid; align-content: safe center; }
+  #vue { width: 100%; }
+}
